@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hope Beyond Repetition</title>
+<meta name="description" content="An interactive computational artwork about hope, society and progress.">
+<style>
+:root{color-scheme:light;--paper:#f0ede5;--ink:#221f1c;--muted:#6d665d;--line:#c9c2b5;--dark:#202523;--gold:#e4bb64}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #337991;outline-offset:3px}button:disabled{opacity:.5;cursor:default}
+.wrap{max-width:1440px;margin:auto;padding:0 40px}.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--line);gap:16px}.ident{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:650;letter-spacing:.13em;text-transform:uppercase}.mark{width:24px;height:24px;background:conic-gradient(from 18deg,#a84f3b 0 20%,#b77d44 20% 40%,#2d6c68 40% 60%,#365c88 60% 80%,#e0b461 80%);clip-path:polygon(50% 0,98% 35%,79% 100%,21% 100%,2% 35%)}.lang{display:flex;gap:3px;border:1px solid var(--line);padding:3px}.lang button{border:0;background:transparent;color:var(--muted);padding:6px 12px;font-size:14px}.lang button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.intro{display:grid;grid-template-columns:1fr minmax(230px,360px);align-items:end;gap:30px;padding:34px 0 26px}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.16em;color:var(--muted);margin:0 0 8px}h1{font:normal clamp(3rem,6.2vw,6.5rem)/.93 Georgia,serif;letter-spacing:-.055em;margin:0;max-width:950px}h1 em{font-weight:normal;color:#98624b}p{margin:0}.intro p{font-size:17px;color:var(--muted);max-width:37ch;padding-bottom:5px}
+.artwork{background:#242824;padding:14px 14px 11px;box-shadow:0 14px 36px #30291f18}.panels{display:grid;grid-template-columns:1fr 1fr;gap:12px}.panel{min-width:0;margin:0}.panel canvas{display:block;width:100%;aspect-ratio:1;background:#322b25;touch-action:manipulation}.panel:nth-child(2) canvas{cursor:crosshair}.panel figcaption{color:#e5dfd0;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;margin-top:8px}.panel small{color:#a6a99e;font-size:12px;font-style:italic}
+.controls{display:grid;grid-template-columns:1fr 1fr auto;gap:30px;align-items:center;padding:24px 0 22px;border-bottom:1px solid var(--line)}.control-head{display:flex;justify-content:space-between;gap:12px;font-size:14px;font-weight:650}.control-head output{font-variant-numeric:tabular-nums;color:#8a513d}.range-labels{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:0}input[type=range]{width:100%;accent-color:#87513a;margin:9px 0 0}.actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}.btn{border:1px solid var(--ink);background:var(--ink);color:var(--paper);padding:10px 15px;font-size:14px;min-height:44px}.btn.secondary{background:transparent;color:var(--ink);border-color:var(--line)}
+.legend-section{padding:27px 0 22px;display:grid;grid-template-columns:1.75fr 1fr;gap:32px}.legend-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px}.legend-head h2{font:normal 28px Georgia,serif;margin:0}.legend-head button{border:none;background:none;color:var(--muted);text-decoration:underline;text-underline-offset:3px;font-size:13px;padding:8px}.themes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.theme{border:1px solid var(--line);text-align:left;background:transparent;min-height:86px;padding:10px 10px 8px;color:var(--ink);display:flex;flex-direction:column;justify-content:space-between;align-items:start;gap:7px;font-size:13px}.theme:hover,.theme[aria-pressed=true]{background:#e2ded1;border-color:#514b43}.theme .swatch{width:29px;height:23px;border:1px solid #161b1830;display:block}.theme .theme-name{font-weight:600;line-height:1.25}.theme.unrevealed{opacity:.62}.details{border-left:1px solid var(--line);padding:0 0 0 28px;display:flex;flex-direction:column;justify-content:center;min-height:172px}.details h3{font:normal 28px/1.1 Georgia,serif;margin:0 0 12px}.details p{color:var(--muted);font-size:16px;max-width:48ch}.details .detail-category{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;margin:0 0 10px}
+footer{border-top:1px solid var(--line);color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:18px 0 25px;font-size:12px}footer p:first-child{max-width:85ch}
+@media(min-width:1200px){.artwork{max-width:1060px;margin:auto}.intro,.controls,.legend-section,footer{max-width:1060px;margin-left:auto;margin-right:auto}}
+@media(max-width:800px){.wrap{padding:0 22px}.intro{grid-template-columns:1fr;gap:14px;padding:25px 0 20px}.intro p{max-width:58ch}.controls{grid-template-columns:1fr 1fr;gap:20px}.actions{grid-column:1/-1;justify-content:flex-start}.legend-section{grid-template-columns:1fr;gap:18px}.details{border-left:0;border-top:1px solid var(--line);padding:18px 0 0;min-height:0}}
+@media(max-width:480px){.wrap{padding:0 14px}.top{padding:13px 0}.ident{font-size:11px;letter-spacing:.05em}.mark{width:20px;height:20px}.lang button{padding:4px 8px}.intro{padding:23px 0 18px}.intro p{font-size:15px}.artwork{padding:7px;box-shadow:none}.panels{gap:7px}.panel figcaption{font-size:11px;line-height:1.2;min-height:28px;align-items:start}.panel small{display:none}.controls{grid-template-columns:1fr;gap:15px;padding:16px 0}.themes{grid-template-columns:repeat(2,1fr)}.theme{min-height:70px}.legend-head h2{font-size:24px}.actions{grid-column:auto}.details h3{font-size:24px}}
+@media(prefers-reduced-motion:no-preference){.theme,.btn{transition:background .16s,border-color .16s}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="ident"><span class="mark" aria-hidden="true"></span><span id="brand">An interactive artwork</span></div><div class="lang" aria-label="Language"><button id="en" aria-pressed="true">EN</button><button id="es" aria-pressed="false">ES</button></div></header>
+<section class="intro"><div><p class="eyebrow" id="eyebrow">A computational diptych</p><h1>Hope Beyond <em>Repetition</em></h1></div><p id="subtitle">Order does not require repetition. Two worlds share the same geometry, but colour reveals the possibility of change.</p></section>
+<section class="artwork" aria-label="Computational diptych">
+<div class="panels">
+<figure class="panel"><canvas id="left" role="img" aria-label="Penrose tiling in ochre and terracotta, representing inherited structures"></canvas><figcaption><span id="leftTitle">The world we inherited</span><small id="leftTag">Existing structures</small></figcaption></figure>
+<figure class="panel"><canvas id="right" tabindex="0" role="img" aria-label="Penrose tiling with seven thematic colour regions"></canvas><figcaption><span id="rightTitle">The world we can build</span><small id="rightTag">Possible futures</small></figcaption></figure>
+</div></section>
+<section class="controls" aria-label="Artwork controls">
+<div><label class="control-head" for="depth"><span id="depthLabel">Subdivision</span><output id="depthValue">6</output></label><input id="depth" type="range" min="2" max="7" value="6"><div class="range-labels"><span id="simple">Simple</span><span id="complex">Complex</span></div></div>
+<div><label class="control-head" for="layers"><span id="layersLabel">Colour layers</span><output id="layerValue">7 / 7</output></label><input id="layers" type="range" min="1" max="7" value="7"><div class="range-labels"><span id="first">Inherited order</span><span id="last">Hope</span></div></div>
+<div class="actions"><button id="reset" class="btn secondary">Reset</button><button id="download" class="btn">Download artwork</button></div>
+</section>
+<section class="legend-section">
+<div><div class="legend-head"><h2 id="legendTitle">The colours of possibility</h2><button id="showAll">Show all</button></div><div class="themes" id="themes" aria-label="Explore themes"></div></div>
+<aside class="details" aria-live="polite"><p class="detail-category" id="detailCategory">Explore the mosaic</p><h3 id="detailTitle">Hope is collective.</h3><p id="detailText">Select a colour or touch a tile in the right-hand panel to reveal its connection to the workshop themes. Each region is a symbolic interpretation, not a hierarchy.</p></aside>
+</section>
+<footer><p id="credits">Penrose subdivision adapted from the supplied Python algorithm attributed to jvera. The colour mapping is an original interpretive choice for this artwork.</p><span>2026</span></footer>
+</main>
+<script>
+"use strict";
+const themes=[
+{en:"Class struggle",es:"Lucha de clases",color:"#a8493e",light:"#ce7661",desc:"Terracotta represents inherited structures of inequality, classism and oppression. Hope begins by recognising what needs to change.",dest:"El terracota representa las estructuras heredadas de desigualdad, clasismo y opresión. La esperanza empieza al reconocer lo que debe cambiar."},
+{en:"Creativity & labour",es:"Creatividad y trabajo",color:"#bd8243",light:"#dba56a",desc:"Ochre connects human labour, creativity, workers’ rights and the making of art. Each small piece contributes to a larger work.",dest:"El ocre conecta el trabajo humano, la creatividad, los derechos laborales y la creación artística. Cada pequeña pieza contribuye a una obra mayor."},
+{en:"Society",es:"Sociedad",color:"#497c66",light:"#91aa81",desc:"Green represents collective life: solidarity, belonging and our shared responsibility for the conditions in which people live.",dest:"El verde representa la vida colectiva: solidaridad, pertenencia y responsabilidad compartida por las condiciones en las que vivimos."},
+{en:"Technology",es:"Tecnología",color:"#355d88",light:"#6e9fc3",desc:"Blue reflects technological knowledge and its ambiguities. A computational rule can produce order and diversity; who benefits depends on how technology is used.",dest:"El azul representa el conocimiento tecnológico y sus ambigüedades. Una regla computacional puede producir orden y diversidad; quién se beneficia depende de cómo se usa la tecnología."},
+{en:"Art & counter-propaganda",es:"Arte y contrapropaganda",color:"#72547b",light:"#b2a1c0",desc:"Violet represents artistic expression, critical imagination and questioning dominant narratives. Art can make alternatives visible without reducing them to a slogan.",dest:"El violeta representa la expresión artística, la imaginación crítica y el cuestionamiento de los discursos dominantes. El arte permite visualizar alternativas sin reducirlas a un eslogan."},
+{en:"Progress & revolution",es:"Progreso y revolución",color:"#3f9895",light:"#a5cdc1",desc:"Turquoise embodies transformation: what can be gained, lost or sacrificed when societies change? Progress is a collective question, not an automatic outcome.",dest:"El turquesa simboliza la transformación: ¿qué se gana, se pierde o se sacrifica cuando cambia una sociedad? El progreso es una pregunta colectiva, no un resultado automático."},
+{en:"Hope",es:"Esperanza",color:"#ddb75a",light:"#f7e4a5",desc:"Gold illuminates a possible future. Hope is not the promise of a perfect world, but the capacity to imagine and collectively build alternatives.",dest:"El dorado ilumina un futuro posible. La esperanza no es la promesa de un mundo perfecto, sino la capacidad de imaginar y construir colectivamente alternativas."}
+];
+const tx={
+en:{brand:"An interactive artwork",eyebrow:"A computational diptych",subtitle:"Order does not require repetition. Two worlds share the same geometry, but colour reveals the possibility of change.",leftTitle:"The world we inherited",leftTag:"Existing structures",rightTitle:"The world we can build",rightTag:"Possible futures",depthLabel:"Subdivision",simple:"Simple",complex:"Complex",layersLabel:"Colour layers",first:"Inherited order",last:"Hope",reset:"Reset",download:"Download artwork",legendTitle:"The colours of possibility",showAll:"Show all",detailCategory:"Explore the mosaic",detailTitle:"Hope is collective.",detailText:"Select a colour or touch a tile in the right-hand panel to reveal its connection to the workshop themes. Each region is a symbolic interpretation, not a hierarchy.",credits:"Penrose subdivision adapted from the supplied Python algorithm attributed to jvera. The colour mapping is an original interpretive choice for this artwork."},
+es:{brand:"Una obra interactiva",eyebrow:"Un díptico computacional",subtitle:"El orden no exige repetición. Dos mundos comparten la misma geometría, pero el color revela la posibilidad de cambiar.",leftTitle:"El mundo que heredamos",leftTag:"Estructuras existentes",rightTitle:"El mundo que podemos construir",rightTag:"Futuros posibles",depthLabel:"Subdivisión",simple:"Simple",complex:"Complejo",layersLabel:"Capas de color",first:"Orden heredado",last:"Esperanza",reset:"Reiniciar",download:"Descargar obra",legendTitle:"Los colores de la posibilidad",showAll:"Ver todo",detailCategory:"Explora el mosaico",detailTitle:"La esperanza es colectiva.",detailText:"Selecciona un color o toca una pieza del panel derecho para descubrir su conexión con los temas del taller. Cada región es una interpretación simbólica, no una jerarquía.",credits:"Subdivisión de Penrose adaptada del algoritmo Python proporcionado, atribuido a jvera. La asignación cromática es una interpretación original para esta obra."}
+};
+let lang="en", depth=6, layers=7, selected=-1, tiles=[], frame=0;
+const phi=(1+Math.sqrt(5))/2, lim=.64, $=id=>document.getElementById(id);
+function toward(a,b){return [a[0]+(b[0]-a[0])/phi,a[1]+(b[1]-a[1])/phi]}
+function generate(n){
+ let arr=[];for(let i=0;i<10;i++){let b=[Math.cos((2*i-1)*Math.PI/10),Math.sin((2*i-1)*Math.PI/10)],c=[Math.cos((2*i+1)*Math.PI/10),Math.sin((2*i+1)*Math.PI/10)];if(i%2===0)[b,c]=[c,b];arr.push([0,[0,0],b,c]);}
+ for(let k=0;k<n;k++){let next=[];for(let [type,a,b,c] of arr){if(type===0){let p=toward(a,b);next.push([0,c,p,b],[1,p,c,a]);}else{let q=toward(b,a),r=toward(b,c);next.push([1,r,c,a],[1,q,r,b],[0,r,q,a]);}}arr=next;}
+ return arr.map(([type,a,b,c])=>{let x=(a[0]+c[0])/2,y=(a[1]+c[1])/2;
+  let dx=x-.08,dy=y-.09,dist=Math.hypot(dx,dy);let angle=Math.atan2(dy,dx);
+  let normalized=dist/(.91+.045*Math.sin(angle*5));
+  let band=Math.max(0,Math.min(6,Math.floor((1-normalized)*7)));
+  return {type,a,b,c,x,y,band};
+ });
+}
+function mix(a,b,t){const p=a.replace("#","").match(/../g).map(x=>parseInt(x,16)),q=b.replace("#","").match(/../g).map(x=>parseInt(x,16));return "rgb("+p.map((x,i)=>Math.round(x+(q[i]-x)*t)).join(",")+")";}
+function inherited(t){return mix(t.type===0?"#9d4432":"#d4a669",t.type===0?"#6f3a30":"#a87548",.24+.17*(1-Math.cos(4*t.x-2*t.y)));}
+function possible(t,focus){if(t.band>=layers)return inherited(t);
+ let c=themes[t.band],base=t.type===0?c.color:c.light;
+ if(focus && selected>=0 && selected!==t.band)return mix(base,"#242b2a",.64);
+ return base;
+}
+function draw(ctx,size,panel,focus=true){
+ ctx.save();ctx.fillStyle="#242824";ctx.fillRect(0,0,size,size);
+ const scale=size/(lim*2),px=p=>[(p[0]+lim)*scale,(lim-p[1])*scale];
+ for(const t of tiles){let a=px(t.a),b=px(t.b),c=px(t.c);ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.lineTo(...c);ctx.closePath();ctx.fillStyle=panel==="left"?inherited(t):possible(t,focus);ctx.fill();ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=.55;ctx.stroke();}
+ ctx.strokeStyle=panel==="left"?"#4a332d":"#283230";ctx.lineWidth=Math.max(.65,size/1200);ctx.lineJoin="round";ctx.lineCap="round";ctx.beginPath();
+ for(const t of tiles){let a=px(t.a),b=px(t.b),c=px(t.c);ctx.moveTo(...a);ctx.lineTo(...b);ctx.lineTo(...c);}
+ ctx.stroke();ctx.restore();
+}
+function render(){
+ cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{
+ for(const id of ["left","right"]){const c=$(id);let size=Math.max(1,Math.round(c.getBoundingClientRect().width*Math.min(devicePixelRatio||1,2)));if(c.width!==size||c.height!==size){c.width=size;c.height=size;}draw(c.getContext("2d"),size,id);}
+ });
+}
+function updateButtons(){for(const b of document.querySelectorAll(".theme")){const i=+b.dataset.index;b.setAttribute("aria-pressed",String(i===selected));b.classList.toggle("unrevealed",i>=layers);}}
+function detail(){
+ if(selected<0){for(let id of ["detailCategory","detailTitle","detailText"])$(id).textContent=tx[lang][id];return}
+ const t=themes[selected];$("detailCategory").textContent=lang==="en"?"Thematic colour":"Color temático";$("detailTitle").textContent=t[lang];$("detailText").textContent=lang==="en"?t.desc:t.dest;
+}
+function selectTheme(i){if(i>=layers)layers=i+1;$("layers").value=layers;$("layerValue").value=layers+" / 7";selected=selected===i?-1:i;updateButtons();detail();render();}
+function buildLegend(){const root=$("themes");root.replaceChildren();themes.forEach((t,i)=>{let b=document.createElement("button");b.className="theme";b.dataset.index=i;b.type="button";b.setAttribute("aria-pressed","false");let s=document.createElement("span");s.className="swatch";s.style.background="linear-gradient(135deg,"+t.color+" 50%,"+t.light+" 50%)";s.setAttribute("aria-hidden","true");let n=document.createElement("span");n.className="theme-name";n.textContent=t[lang];b.append(s,n);b.addEventListener("click",()=>selectTheme(i));root.append(b);});updateButtons();}
+function setLang(l){lang=l;document.documentElement.lang=l;for(const [id,value] of Object.entries(tx[l]))$(id).textContent=value;$("en").setAttribute("aria-pressed",String(l==="en"));$("es").setAttribute("aria-pressed",String(l==="es"));buildLegend();detail();}
+function inside(p,a,b,c){const cross=(u,v,w)=>(v[0]-u[0])*(w[1]-u[1])-(v[1]-u[1])*(w[0]-u[0]);const a1=cross(a,b,p),a2=cross(b,c,p),a3=cross(c,a,p);return (a1>=-1e-10&&a2>=-1e-10&&a3>=-1e-10)||(a1<=1e-10&&a2<=1e-10&&a3<=1e-10);}
+$("right").addEventListener("click",e=>{let r=e.currentTarget.getBoundingClientRect(),p=[(e.clientX-r.left)/r.width*2*lim-lim,lim-(e.clientY-r.top)/r.height*2*lim];let t=tiles.find(t=>inside(p,t.a,t.b,t.c));if(t)selectTheme(t.band);});
+$("right").addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();selectTheme((selected+(e.key==="ArrowRight"?1:6)+7)%7);}});
+$("depth").addEventListener("input",e=>{depth=+e.target.value;$("depthValue").value=depth;tiles=generate(depth);render()});
+$("layers").addEventListener("input",e=>{layers=+e.target.value;$("layerValue").value=layers+" / 7";if(selected>=layers)selected=-1;updateButtons();detail();render()});
+$("showAll").onclick=()=>{selected=-1;updateButtons();detail();render()};
+$("reset").onclick=()=>{depth=6;layers=7;selected=-1;$("depth").value=depth;$("depthValue").value=depth;$("layers").value=layers;$("layerValue").value=layers+" / 7";tiles=generate(depth);updateButtons();detail();render()};
+$("en").onclick=()=>setLang("en");$("es").onclick=()=>setLang("es");
+$("download").onclick=()=>{const size=1800,pad=75,gap=50,can=document.createElement("canvas");can.width=size*2+pad*2+gap;can.height=size+pad*2;const ctx=can.getContext("2d");ctx.fillStyle="#f0ede5";ctx.fillRect(0,0,can.width,can.height);ctx.save();ctx.translate(pad,pad);draw(ctx,size,"left",false);ctx.restore();ctx.save();ctx.translate(pad+size+gap,pad);draw(ctx,size,"right",false);ctx.restore();can.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="Hope_Beyond_Repetition.png";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)},"image/png");};
+tiles=generate(depth);setLang(lang);render();new ResizeObserver(render).observe($("left"));
+</script>
+</body></html>
